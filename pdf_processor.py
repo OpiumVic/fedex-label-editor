@@ -71,9 +71,9 @@ def _insert_text(page, field_name, text):
 
 
 def _insert_image(page, image_bytes, rect_key):
-    """Insert a PNG image at the configured rect position."""
+    """Insert a PNG image at the configured rect position, stretching to fill."""
     rect = fitz.Rect(CONFIG["images"][rect_key]["rect"])
-    page.insert_image(rect, stream=image_bytes)
+    page.insert_image(rect, stream=image_bytes, keep_proportion=False)
 
 
 def generate_label(template_path: str, form_data: dict, output_path: str) -> str:
@@ -126,7 +126,9 @@ def generate_label(template_path: str, form_data: dict, output_path: str) -> str
     _insert_text(page, "to_city_prov_postal", f"{to_city} {to_prov} {to_postal}")
 
     to_country = form_data.get("to_country", "CA")
-    _insert_text(page, "to_country_code", f"({to_country})")
+    # Insert "(CA" without closing bracket — the original ")" at x=302-305
+    # survives redaction and serves as the closing bracket, matching the original
+    _insert_text(page, "to_country_code", f"({to_country}")
 
     # Phone with optional extension
     to_phone = form_data.get("to_phone", "")

@@ -26,8 +26,8 @@
       "description": "RMA: label only"
     },
     "top_barcode_area": {
-      "rect": [35, 188, 250, 256],
-      "description": "Top barcode image area (stops before FedEx logo at x=256.8)"
+      "rect": [35, 188, 256, 256],
+      "description": "Top barcode image area (extends to just before FedEx logo at x=256.8)"
     },
     "tracking_area": {
       "rect": [35, 277, 312, 442],
@@ -208,7 +208,7 @@
   },
   "images": {
     "top_barcode": {
-      "rect": [37.6, 188.4, 246.6, 254.4]
+      "rect": [37.6, 188.4, 255.0, 254.4]
     },
     "bottom_barcode": {
       "rect": [58, 364, 296, 436]
