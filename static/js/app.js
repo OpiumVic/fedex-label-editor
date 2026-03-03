@@ -26,6 +26,30 @@ document.addEventListener("DOMContentLoaded", () => {
         radio.addEventListener("change", () => updateProvinceDropdown("to"));
     });
 
+    // REF Number toggle (Yes/No)
+    const refToggle = document.getElementById("refToggle");
+    const refInputWrap = document.getElementById("refInputWrap");
+    if (refToggle) {
+        refToggle.querySelectorAll(".toggle-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                // Update pressed state on all buttons
+                refToggle.querySelectorAll(".toggle-btn").forEach(b => {
+                    b.setAttribute("aria-pressed", "false");
+                });
+                btn.setAttribute("aria-pressed", "true");
+
+                // Show/hide input
+                if (btn.dataset.value === "yes") {
+                    refInputWrap.style.display = "block";
+                    document.getElementById("ref_number").focus();
+                } else {
+                    refInputWrap.style.display = "none";
+                    document.getElementById("ref_number").value = "";
+                }
+            });
+        });
+    }
+
     function updateProvinceDropdown(prefix) {
         const country = document.querySelector(`input[name="${prefix}_country"]:checked`).value;
         const select = document.getElementById(`${prefix}_province`);
@@ -74,8 +98,10 @@ document.addEventListener("DOMContentLoaded", () => {
             "from_name", "from_phone", "from_street", "from_city", "from_postal",
             "to_name_line1", "to_name_line2", "to_street", "to_city", "to_postal",
             "to_phone", "to_phone_ext",
-            "rma", "trk",
-            "barcode_data", "routing_postal", "bottom_barcode_data", "bottom_barcode_text"
+            "rma", "trk", "ref_number",
+            "routing_postal", "bottom_barcode_data", "bottom_barcode_text",
+            "weight", "pkg_count", "meter_number", "service_type",
+            "package_type", "ground_service", "date_code", "scac"
         ];
 
         fields.forEach(f => {
@@ -88,6 +114,14 @@ document.addEventListener("DOMContentLoaded", () => {
         data.to_province = document.getElementById("to_province").value;
         data.from_country = document.querySelector('input[name="from_country"]:checked').value;
         data.to_country = document.querySelector('input[name="to_country"]:checked').value;
+
+        // Select fields
+        const residentialEl = document.getElementById("residential");
+        if (residentialEl) data.residential = residentialEl.value;
+
+        // REF toggle state
+        const refYesBtn = document.querySelector('#refToggle .toggle-btn[data-value="yes"]');
+        data.has_ref = refYesBtn && refYesBtn.getAttribute("aria-pressed") === "true";
 
         // Build multipart form
         const formData = new FormData();

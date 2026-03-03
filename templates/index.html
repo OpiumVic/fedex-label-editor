@@ -142,28 +142,85 @@
                             <input type="text" id="trk" name="trk" placeholder="792184108959">
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label>REF Number</label>
+                        <div class="toggle-group" id="refToggle">
+                            <button type="button" class="toggle-btn" data-value="no" aria-pressed="true">No</button>
+                            <button type="button" class="toggle-btn" data-value="yes" aria-pressed="false">Yes</button>
+                        </div>
+                        <div class="ref-input-wrap" id="refInputWrap" style="display:none;">
+                            <input type="text" id="ref_number" name="ref_number" placeholder="Enter REF number">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Shipment Parameters (encoded into top PDF417 barcode) -->
+                <section class="form-section">
+                    <h2>Shipment Parameters</h2>
+                    <span class="hint section-hint">These fields are encoded into the top PDF417 2D barcode</span>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Weight</label>
+                            <input type="text" id="weight" name="weight" placeholder="0.99KG" value="0.99KG">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label for="pkg_count">Packages</label>
+                            <input type="text" id="pkg_count" name="pkg_count" placeholder="1/1" value="1/1">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label for="residential">Type</label>
+                            <select id="residential" name="residential">
+                                <option value="N" selected>Commercial</option>
+                                <option value="Y">Residential</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="meter_number">Meter / Account #</label>
+                            <input type="text" id="meter_number" name="meter_number" placeholder="204610528" value="204610528">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label for="service_type">Service Type</label>
+                            <input type="text" id="service_type" name="service_type" placeholder="136" value="136">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label for="package_type">Pkg Type</label>
+                            <input type="text" id="package_type" name="package_type" placeholder="049" value="049">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-group-sm">
+                            <label for="ground_service">Ground Svc</label>
+                            <input type="text" id="ground_service" name="ground_service" placeholder="GD009" value="GD009">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label for="date_code">Date Code</label>
+                            <input type="text" id="date_code" name="date_code" placeholder="150" value="150">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label for="scac">SCAC</label>
+                            <input type="text" id="scac" name="scac" placeholder="FDEG" value="FDEG">
+                        </div>
+                    </div>
                 </section>
 
                 <!-- Barcode & Routing -->
                 <section class="form-section">
                     <h2>Barcode &amp; Routing</h2>
                     <div class="form-group">
-                        <label for="barcode_data">Barcode Data (Top Barcode)</label>
-                        <input type="text" id="barcode_data" name="barcode_data" placeholder="Data to encode in top barcode">
-                    </div>
-                    <div class="form-group">
                         <label for="routing_postal">Routing Postal Code</label>
                         <input type="text" id="routing_postal" name="routing_postal" placeholder="L5N 0C8">
                         <span class="hint">Displayed large below RETURN text</span>
                     </div>
                     <div class="form-group">
-                        <label for="bottom_barcode_data">Bottom Barcode Data</label>
-                        <input type="text" id="bottom_barcode_data" name="bottom_barcode_data" placeholder="Leave blank to use same as top barcode">
-                        <span class="hint">Leave blank to use the same data as the top barcode</span>
+                        <label for="bottom_barcode_data">Bottom Barcode Data (Code 128)</label>
+                        <input type="text" id="bottom_barcode_data" name="bottom_barcode_data" placeholder="9632013650204610528200792184108959">
+                        <span class="hint">Routing + meter + tracking for the bottom 1D barcode</span>
                     </div>
                     <div class="form-group">
                         <label for="bottom_barcode_text">Bottom Barcode Human-Readable Text</label>
-                        <input type="text" id="bottom_barcode_text" name="bottom_barcode_text" placeholder="9632 0136 5 (000 000 0000) 0 00 7921 8410 8959">
+                        <input type="text" id="bottom_barcode_text" name="bottom_barcode_text" placeholder="9632 0136 5 (079) 418 4108 959">
                     </div>
                 </section>
 

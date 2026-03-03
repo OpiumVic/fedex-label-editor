@@ -137,8 +137,14 @@ def generate_label(template_path: str, form_data: dict, output_path: str) -> str
     _insert_text(page, "to_phone", phone_text)
 
     # REF line (positioned after phone, at x=148.4)
-    rma_val = form_data.get("rma", "")
-    ref_text = f"REF: {rma_val}" if rma_val else "REF:"
+    # If user enabled custom REF, use that; otherwise derive from RMA
+    has_ref = form_data.get("has_ref", False)
+    ref_number = form_data.get("ref_number", "").strip()
+    if has_ref and ref_number:
+        ref_text = f"REF: {ref_number}"
+    else:
+        rma_val = form_data.get("rma", "")
+        ref_text = f"REF: {rma_val}" if rma_val else "REF:"
     _insert_text(page, "ref_line", ref_text)
 
     # INV, PO, DEPT on separate lines
@@ -164,15 +170,16 @@ def generate_label(template_path: str, form_data: dict, output_path: str) -> str
     # Sidebar rotated text is preserved from template — not redacted, not re-inserted
 
     # === Step 7: Generate and insert barcodes ===
-    barcode_data = form_data.get("barcode_data", "")
-    if barcode_data:
-        try:
-            top_png = generate_top_barcode(barcode_data)
-            _insert_image(page, top_png, "top_barcode")
-        except Exception as e:
-            print(f"Warning: Failed to generate top barcode: {e}")
+    # Top barcode: PDF417 2D barcode encoding full shipment data
+    # Uses form_data directly to build ANSI MH10.8.3 data structure
+    try:
+        top_png = generate_top_barcode(form_data)
+        _insert_image(page, top_png, "top_barcode")
+    except Exception as e:
+        print(f"Warning: Failed to generate top PDF417 barcode: {e}")
 
-    bottom_data = form_data.get("bottom_barcode_data", "") or barcode_data
+    # Bottom barcode: Code 128 1D barcode for routing/tracking
+    bottom_data = form_data.get("bottom_barcode_data", "")
     if bottom_data:
         try:
             bottom_png = generate_bottom_barcode(bottom_data)
