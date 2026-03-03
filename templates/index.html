@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FedEx Label Editor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>FedEx Label Editor</h1>
+            <p class="subtitle">Upload a template PDF, fill in the fields, and download your edited label.</p>
+        </header>
+
+        <div class="main-content">
+            <form id="labelForm" class="form-panel">
+                <!-- PDF Upload -->
+                <section class="form-section">
+                    <h2>Template</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="pdfFile" accept=".pdf" required>
+                        <label for="pdfFile" class="upload-label">
+                            <span class="upload-icon">&#128196;</span>
+                            <span id="uploadText">Drop PDF here or click to upload</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- FROM Section -->
+                <section class="form-section">
+                    <h2>From (Sender)</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from_name">Name</label>
+                            <input type="text" id="from_name" name="from_name" placeholder="e.g. John Smith">
+                        </div>
+                        <div class="form-group">
+                            <label for="from_phone">Phone</label>
+                            <input type="text" id="from_phone" name="from_phone" placeholder="(416) 555-1234">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="from_street">Street Address</label>
+                        <input type="text" id="from_street" name="from_street" placeholder="424 Brunmar Cres">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from_city">City / Town</label>
+                            <input type="text" id="from_city" name="from_city" placeholder="Belle River">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label>Country</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="from_country" value="CA" checked> CA
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="from_country" value="US"> US
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-group-sm">
+                            <label for="from_province">Province / State</label>
+                            <select id="from_province" name="from_province"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="from_postal">Postal Code</label>
+                            <input type="text" id="from_postal" name="from_postal" placeholder="N8L 0Y2">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TO Section -->
+                <section class="form-section">
+                    <h2>To (Recipient)</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="to_name_line1">Name (Line 1)</label>
+                            <input type="text" id="to_name_line1" name="to_name_line1" placeholder="SBE Canada Ltd">
+                        </div>
+                        <div class="form-group">
+                            <label for="to_name_line2">Name (Line 2)</label>
+                            <input type="text" id="to_name_line2" name="to_name_line2" placeholder="SBE Canada Ltd">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="to_street">Street Address</label>
+                        <input type="text" id="to_street" name="to_street" placeholder="2300 Hogan Dr">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="to_city">City / Town</label>
+                            <input type="text" id="to_city" name="to_city" placeholder="Mississauga">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label>Country</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="to_country" value="CA" checked> CA
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="to_country" value="US"> US
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-group-sm">
+                            <label for="to_province">Province / State</label>
+                            <select id="to_province" name="to_province"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="to_postal">Postal Code</label>
+                            <input type="text" id="to_postal" name="to_postal" placeholder="L5N 0C8">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="to_phone">Phone</label>
+                            <input type="text" id="to_phone" name="to_phone" placeholder="(818) 235-0792">
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label for="to_phone_ext">Ext</label>
+                            <input type="text" id="to_phone_ext" name="to_phone_ext" placeholder="240">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Shipment Details -->
+                <section class="form-section">
+                    <h2>Shipment Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rma">RMA</label>
+                            <input type="text" id="rma" name="rma" placeholder="CAS-30292374-Q0P8W5">
+                        </div>
+                        <div class="form-group">
+                            <label for="trk">Tracking Number (TRK)</label>
+                            <input type="text" id="trk" name="trk" placeholder="792184108959">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Barcode & Routing -->
+                <section class="form-section">
+                    <h2>Barcode &amp; Routing</h2>
+                    <div class="form-group">
+                        <label for="barcode_data">Barcode Data (Top Barcode)</label>
+                        <input type="text" id="barcode_data" name="barcode_data" placeholder="Data to encode in top barcode">
+                    </div>
+                    <div class="form-group">
+                        <label for="routing_postal">Routing Postal Code</label>
+                        <input type="text" id="routing_postal" name="routing_postal" placeholder="L5N 0C8">
+                        <span class="hint">Displayed large below RETURN text</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="bottom_barcode_data">Bottom Barcode Data</label>
+                        <input type="text" id="bottom_barcode_data" name="bottom_barcode_data" placeholder="Leave blank to use same as top barcode">
+                        <span class="hint">Leave blank to use the same data as the top barcode</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="bottom_barcode_text">Bottom Barcode Human-Readable Text</label>
+                        <input type="text" id="bottom_barcode_text" name="bottom_barcode_text" placeholder="9632 0136 5 (000 000 0000) 0 00 7921 8410 8959">
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-generate" id="btnGenerate">
+                    <span class="btn-text">Generate Label</span>
+                    <span class="btn-loading" style="display:none">Generating...</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

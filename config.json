@@ -1,0 +1,221 @@
+{
+  "page": {
+    "width": 792.0,
+    "height": 612.0
+  },
+  "fonts": {
+    "helv": "helv",
+    "hebo": "hebo",
+    "cobo": "cobo"
+  },
+  "redaction_zones": {
+    "from_text": {
+      "rect": [39, 29, 196, 82],
+      "description": "FROM sender text (name, street, city line, CA) - extended to y=82 to catch CA at bbox y=81.4"
+    },
+    "from_phone": {
+      "rect": [108, 29, 196, 45],
+      "description": "FROM phone number"
+    },
+    "to_text": {
+      "rect": [33, 78, 298, 176],
+      "description": "TO recipient text area - stops at x=298 to preserve sidebar text"
+    },
+    "rma_label_area": {
+      "rect": [35, 176, 55, 190],
+      "description": "RMA: label only"
+    },
+    "top_barcode_area": {
+      "rect": [35, 188, 250, 256],
+      "description": "Top barcode image area (stops before FedEx logo at x=256.8)"
+    },
+    "tracking_area": {
+      "rect": [35, 277, 312, 442],
+      "description": "TRK#, RETURN, L5N 0C8, bottom barcode text, vector barcode"
+    }
+  },
+  "structural_lines": [
+    {
+      "description": "FROM/TO horizontal separator",
+      "start": [34.3, 80],
+      "end": [306.1, 80],
+      "width": 1.0
+    },
+    {
+      "description": "TO/Barcode horizontal separator",
+      "start": [34.3, 176],
+      "end": [314.0, 176],
+      "width": 1.0
+    },
+    {
+      "description": "Barcode/Tracking horizontal separator",
+      "start": [34.3, 281],
+      "end": [314.0, 281],
+      "width": 1.0
+    },
+    {
+      "description": "Sender vertical divider",
+      "start": [197, 31],
+      "end": [197, 79],
+      "width": 1.0
+    }
+  ],
+  "fields": {
+    "from_label_and_name": {
+      "insert_point": [41.5, 40.0],
+      "font": "helv",
+      "size": 6.93,
+      "stretch_v": 1.16
+    },
+    "from_street": {
+      "insert_point": [41.5, 61.0],
+      "font": "helv",
+      "size": 6.93,
+      "stretch_v": 1.16
+    },
+    "from_city_prov_postal": {
+      "insert_point": [41.5, 73.0],
+      "font": "helv",
+      "size": 6.93,
+      "stretch_v": 1.16
+    },
+    "from_country_code": {
+      "insert_point": [41.5, 79.0],
+      "font": "helv",
+      "size": 6.93,
+      "stretch_v": 1.16
+    },
+    "from_phone": {
+      "insert_point": [110.6, 41.0],
+      "font": "helv",
+      "size": 6.93,
+      "stretch_v": 1.16
+    },
+    "to_label": {
+      "insert_point": [33.2, 88.0],
+      "font": "helv",
+      "size": 7.79,
+      "stretch_v": 1.16
+    },
+    "to_name_line1": {
+      "insert_point": [44.0, 89.0],
+      "font": "hebo",
+      "size": 8.66,
+      "stretch_v": 1.16
+    },
+    "to_name_line2": {
+      "insert_point": [44.0, 99.0],
+      "font": "hebo",
+      "size": 8.66,
+      "stretch_v": 1.16
+    },
+    "to_street": {
+      "insert_point": [44.0, 114.0],
+      "font": "hebo",
+      "size": 8.66,
+      "stretch_v": 1.16
+    },
+    "to_city_prov_postal": {
+      "insert_point": [44.0, 144.0],
+      "font": "hebo",
+      "size": 8.66,
+      "stretch_v": 1.16
+    },
+    "to_country_code": {
+      "insert_point": [288.8, 144.0],
+      "font": "hebo",
+      "size": 8.66,
+      "stretch_v": 1.16
+    },
+    "to_phone": {
+      "insert_point": [44.0, 157.0],
+      "font": "hebo",
+      "size": 8.66,
+      "stretch_v": 1.16
+    },
+    "ref_line": {
+      "insert_point": [148.4, 157.0],
+      "font": "helv",
+      "size": 6.06,
+      "stretch_v": 1.16
+    },
+    "inv_line": {
+      "insert_point": [44.0, 166.0],
+      "font": "helv",
+      "size": 6.06,
+      "stretch_v": 1.16
+    },
+    "po_line": {
+      "insert_point": [44.0, 174.0],
+      "font": "helv",
+      "size": 6.06,
+      "stretch_v": 1.16
+    },
+    "dept_label": {
+      "insert_point": [184.4, 174.0],
+      "font": "helv",
+      "size": 6.06,
+      "stretch_v": 1.16
+    },
+    "rma_label": {
+      "insert_point": [37.6, 186.0],
+      "font": "hebo",
+      "size": 6.93,
+      "stretch_v": 1.16
+    },
+    "trk_label": {
+      "insert_point": [40.1, 302.0],
+      "font": "hebo",
+      "size": 6.93,
+      "stretch_v": 1.16
+    },
+    "trk_number": {
+      "insert_point": [64.2, 306.0],
+      "font": "hebo",
+      "size": 11.26,
+      "stretch_v": 1.16
+    },
+    "return_text": {
+      "insert_point": [159.6, 292.0],
+      "font": "cobo",
+      "size": 13.0,
+      "stretch_v": 1.16
+    },
+    "routing_postal": {
+      "insert_point": [222.6, 338.0],
+      "font": "cobo",
+      "size": 14.0,
+      "stretch_v": 1.16
+    },
+    "bottom_barcode_text": {
+      "insert_point": [84.0, 362.0],
+      "font": "hebo",
+      "size": 8.66,
+      "stretch_v": 1.16
+    },
+    "sidebar_top_text": {
+      "insert_point": [309.0, 141.0],
+      "font": "helv",
+      "size": 6.06,
+      "rotation": 90
+    },
+    "sidebar_bottom_text": {
+      "insert_point": [309.0, 248.0],
+      "font": "helv",
+      "size": 5.20,
+      "rotation": 90
+    }
+  },
+  "images": {
+    "top_barcode": {
+      "rect": [37.6, 188.4, 246.6, 254.4]
+    },
+    "bottom_barcode": {
+      "rect": [58, 364, 296, 436]
+    }
+  },
+  "provinces": {
+    "CA": ["AB", "BC", "MB", "NB", "NL", "NT", "NS", "NU", "ON", "PE", "QC", "SK", "YT"],
+    "US": ["AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC"]
+  }
+}
